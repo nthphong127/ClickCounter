@@ -317,18 +317,133 @@
     }
 
     }
+
+    /* =========================================== */
+    /* dòng path */
+    .path-line {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        justify-content: flex-start;
+        font-family: monospace;
+        font-size: 14px;
+        color: #666666;
+    }
+
+    /* icon nhấp nháy */
+    .blink-icon {
+        color: #00ff88;
+        animation: blink 1.2s ease-in-out infinite;
+    }
+
+    /* animation blink */
+    @@keyframes blink {
+        0%
+
+    {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+
+    }
+    /* ====================================================================== */
+    /* ===== PROGRESS GOAL ===== */
+    .progress {
+        background: #141414;
+        border: 1px solid #2a2a2a;
+        padding: 12px;
+        text-align: left;
+    }
+
+        .progress:hover {
+            border-color: #00ff88;
+        }
+
+    .progress__head,
+    .progress__foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #aaa;
+        font-family: monospace;
+        font-size: 14px;
+    }
+
+        .progress__head b,
+        .progress__foot b {
+            color: #e0e0e0;
+        }
+
+    .progress__track {
+        position: relative;
+        height: 14px;
+        margin: 10px 0;
+        background: #0b0b0b;
+        border: 1px solid #2a2a2a;
+        overflow: hidden;
+    }
+
+    .progress__fill {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        background: #00ff88;
+        width: 0%;
+        transition: width 250ms ease-out;
+    }
+
+    .progress__glow {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        background: #00ff88;
+        opacity: .25;
+        filter: blur(8px);
+        width: 0%;
+        transition: width 250ms ease-out;
+    }
+
 </style>
 
 <div class="page-center">
     <div class="dashboard">
 
         <!-- HEADER -->
-        @* <h2>Dashboard</h2> *@
+        <div class="path-line">
+            <span class="blink-icon">▶ ~/</span>
+            <span class="path-text">counter.global</span>
+        </div>
+
 
         <!-- TOTAL -->
         <div class="total-coin">
             <div class="label">CURRENT_COUNT</div>
             <div class="value" id="totalGold">0</div>
+        </div>
+        <div class="progress card">
+            <div class="progress__head">
+                <span>GOAL</span>
+                <b id="goalText">0 / 1,000,000</b>
+            </div>
+
+            <div class="progress__track">
+                <div class="progress__fill" id="goalFill" style="width:0%"></div>
+                <div class="progress__glow" id="goalGlow" style="width:0%"></div>
+            </div>
+
+            <div class="progress__foot">
+                <span id="goalPercent">0%</span>
+                <span>REMAIN: <b id="goalRemain">1,000,000</b></span>
+            </div>
         </div>
 
         <!-- STATS -->
