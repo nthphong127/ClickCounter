@@ -6,10 +6,34 @@
     "description": "Thực hiện cú click đầu tiên"
   },
   {
+    "id": "three",
+    "title": "🥉 3 click - Làm quen",
+    "need": 3,
+    "description": "Ngón tay bắt đầu chuyển động"
+  },
+  {
+    "id": "five",
+    "title": "🥉 5 click - Nhịp đầu",
+    "need": 5,
+    "description": "Click đã có cảm giác"
+  },
+  {
     "id": "ten",
     "title": "🥈 10 click - Khởi động",
     "need": 10,
     "description": "Bắt đầu nghiện click"
+  },
+  {
+    "id": "twenty",
+    "title": "🥈 20 click - Tăng tốc",
+    "need": 20,
+    "description": "Tốc độ click được cải thiện"
+  },
+  {
+    "id": "fifty",
+    "title": "🥈 50 click - Vào guồng",
+    "need": 50,
+    "description": "Click đều tay, không nghỉ"
   },
   {
     "id": "hundred",
@@ -18,10 +42,107 @@
     "description": "Click không biết mệt"
   },
   {
+    "id": "two_hundred",
+    "title": "🏆 200 click - Cỗ máy",
+    "need": 200,
+    "description": "Ngón tay hoạt động như máy"
+  },
+  {
+    "id": "five_hundred",
+    "title": "🏆 500 click - Bất bại",
+    "need": 500,
+    "description": "Không ai theo kịp nhịp click"
+  },
+  {
     "id": "thousand",
     "title": "👑 1.000 click - Vua vàng",
     "need": 1000,
     "description": "Bước vào hàng ngũ cao thủ"
+  },
+  {
+    "id": "two_thousand",
+    "title": "👑 2.000 click - Thống trị",
+    "need": 2000,
+    "description": "Click ở đẳng cấp khác"
+  },
+  {
+    "id": "five_thousand",
+    "title": "👑 5.000 click - Bá chủ",
+    "need": 5000,
+    "description": "Tên tuổi lan truyền khắp server"
+  },
+  {
+    "id": "ten_thousand",
+    "title": "🔥 10.000 click - Huyền thoại",
+    "need": 10000,
+    "description": "Không còn là người thường"
+  },
+  {
+    "id": "twenty_thousand",
+    "title": "🔥 20.000 click - Siêu tay",
+    "need": 20000,
+    "description": "Tốc độ đạt mức phi nhân loại"
+  },
+  {
+    "id": "fifty_thousand",
+    "title": "🔥 50.000 click - Thánh tay",
+    "need": 50000,
+    "description": "Click gần chạm cảnh giới tối thượng"
+  },
+
+  {
+    "id": "hundred_thousand",
+    "title": "🔥 100.000 click - Bán thần",
+    "need": 100000,
+    "description": "Bước chân vào lãnh địa thần thánh"
+  },
+  {
+    "id": "two_hundred_thousand",
+    "title": "🔥 200.000 click - Á thần I",
+    "need": 200000,
+    "description": "Sức mạnh vượt chuẩn người thường"
+  },
+  {
+    "id": "three_hundred_thousand",
+    "title": "🔥 300.000 click - Á thần II",
+    "need": 300000,
+    "description": "Ngón tay đạt cảnh giới cao hơn"
+  },
+  {
+    "id": "four_hundred_thousand",
+    "title": "🔥 400.000 click - Á thần III",
+    "need": 400000,
+    "description": "Click gần đạt giới hạn thần linh"
+  },
+  {
+    "id": "five_hundred_thousand",
+    "title": "🔥 500.000 click - Tiểu thần",
+    "need": 500000,
+    "description": "Sức mạnh đã vượt server"
+  },
+  {
+    "id": "six_hundred_thousand",
+    "title": "🔥 600.000 click - Trung thần",
+    "need": 600000,
+    "description": "Không còn đối thủ xứng tầm"
+  },
+  {
+    "id": "seven_hundred_thousand",
+    "title": "🔥 700.000 click - Đại thần",
+    "need": 700000,
+    "description": "Click chạm ngưỡng tối thượng"
+  },
+  {
+    "id": "eight_hundred_thousand",
+    "title": "🔥 800.000 click - Thần tối cao",
+    "need": 800000,
+    "description": "Ngón tay thống trị thế giới click"
+  },
+  {
+    "id": "nine_hundred_thousand",
+    "title": "🔥 900.000 click - Cận thần",
+    "need": 900000,
+    "description": "Chỉ còn một bước tới đỉnh cao"
   },
   {
     "id": "million",
