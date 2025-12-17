@@ -34,19 +34,36 @@
         align-items: center;
         justify-content: center;
         text-transform: uppercase;
+  
     }
 
     .dashboard {
         width: 100%;
         max-width: 720px;
-        padding: 24px;
+
+
         border-radius: 16px;
         box-shadow: 0 10px 30px rgba(0,0,0,0.12);
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: 24px;
         text-align: center;
+        position: relative;
+        
     }
+
+    /* HEADER trong dashboard */
+    .dashboard-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: black;
+        border-bottom: 1px solid #00ff88;
+       padding-top:30px;
+        padding-bottom: 10px;
+        /* kéo header phủ ngang dashboard */
+    }
+
 
     /* =====================================================
        TOTAL COIN
@@ -58,12 +75,12 @@
         color: #00ff88;
         font-family: monospace;
         border: 2px solid #00ff88;
-        padding: 10px;
+        padding: 10px 10px 10px 15px ;
         background: #141414;
     }
 
         .total-coin .label {
-            font-size: 14px;
+            font-size: 18px;
             opacity: 0.8;
         }
 
@@ -94,7 +111,7 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
-        border-left: 2px solid #00ff88;
+        /* border-left: 2px solid #00ff88; */
     }
 
         .box p {
@@ -118,8 +135,8 @@
         .actions button {
             position: relative; /* BẮT BUỘC */
             overflow: hidden; /* ẩn phần trượt */
-            padding: 12px 20px;
-            font-size: 18px;
+            padding: 35px 16px;
+            font-size: 26px;
             cursor: pointer;
             border: 2px solid #0f8;
             background: black;
@@ -355,62 +372,115 @@
     }
     /* ====================================================================== */
     /* ===== PROGRESS GOAL ===== */
-    .progress {
-        background: #141414;
-        border: 1px solid #2a2a2a;
-        padding: 12px;
+    .progress-wrap {
+        margin-top: 10px;
         text-align: left;
+        width: 100%;
     }
 
-        .progress:hover {
-            border-color: #00ff88;
-        }
-
-    .progress__head,
-    .progress__foot {
+    .progress-head {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        color: #aaa;
         font-family: monospace;
+        color: #e0e0e0;
         font-size: 14px;
     }
 
-        .progress__head b,
-        .progress__foot b {
-            color: #e0e0e0;
-        }
-
-    .progress__track {
-        position: relative;
-        height: 14px;
-        margin: 10px 0;
-        background: #0b0b0b;
+    .progress-bar {
+        width: 100%;
+        height: 22px;
+        background: #141414;
         border: 1px solid #2a2a2a;
         overflow: hidden;
     }
 
-    .progress__fill {
-        position: absolute;
-        left: 0;
-        top: 0;
+    .progress-fill {
         height: 100%;
-        background: #00ff88;
         width: 0%;
-        transition: width 250ms ease-out;
+        background: #00ff88;
+        transition: width .25s ease;
     }
 
-    .progress__glow {
-        position: absolute;
-        left: 0;
-        top: 0;
-        height: 100%;
-        background: #00ff88;
-        opacity: .25;
-        filter: blur(8px);
-        width: 0%;
-        transition: width 250ms ease-out;
+    #toast {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 99999;
+        background: #141414;
+        color: #e0e0e0;
+        border: 1px solid #00ff88;
+        border-left: 4px solid #00ff88;
+        padding: 12px 16px;
+        border-radius: 10px;
+        box-shadow: 0 8px 24px rgba(0,0,0,.4);
+        max-width: 320px;
+        display: none;
+        pointer-events: none; /* 🔥 không ảnh hưởng click */
     }
+
+        #toast.show {
+            display: block;
+            animation: toastIn 0.25s ease-out;
+        }
+
+    @@keyframes toastIn {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+    /* =================================================== */
+    .box-target {
+        background: #141414;
+        color: #666666;
+        width: 100%;
+        padding: 10px 10px 10px 15px;
+        display:flex;
+        flex-direction: column;
+        border: 1px solid #2a2a2a;
+        font-size: 16px;
+        display: flex;
+        align-items: flex-start;
+    }
+
+        .box-target p {
+            margin: 0;
+            display: flex;
+            align-items: flex-start;
+            color: #666666;
+            font-weight: bold;
+        }
+        /* ===========================header========================= */
+
+    .box.text-left {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start; /* căn trái */
+        gap: 8px;
+        text-transform: lowercase;
+    }
+
+        .box.text-left p {
+            margin: 0;
+            color: #00ff88;
+            font-weight: bold;
+            min-width: 32px; /* 🔥 GIỮ CỘT SỐ [1][2][3][4] THẲNG HÀNG */
+            text-align: right;
+        }
+
+        .box.text-left span {
+            text-align: left;
+            white-space: nowrap;
+        }
 
 </style>
 
@@ -418,52 +488,84 @@
     <div class="dashboard">
 
         <!-- HEADER -->
-        <div class="path-line">
-            <span class="blink-icon">▶ ~/</span>
-            <span class="path-text">counter.global</span>
+        <header class="dashboard-header">
+            <div class="path-line">
+                <span class="blink-icon">▶ ~/</span>
+                <span class="path-text">counter.global</span>
+            </div>
+            <div>
+                <span style="text-transform: none; align-content:flex-start; display:flex;">My heart says yes, but my mom says "tao danh chet me may"</span>
+            </div>
+        </header>
+
+    
+        <h1 style="font-size:70px; font-weight:bold;align-content:flex-start; display:flex; color:#e0e0e0">The button.</h1>
+        <span style="text-transform: none; align-content:flex-start; display:flex;color:#666666">
+            One button. One goal. Millions of humans.
+        </span>
+        <div style="border-bottom:1px solid #666666;"></div>
+        <span style="text-transform: none; align-content:flex-start; display:flex;color:#666666">
+           // WHY?
+        </span>
+        <div style=" display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;">
+            <div class="box text-left"><p>[01]</p><span>i'm free</span></div>
+            <div class="box text-left"><p>[02]</p><span>i like it</span></div>
+            <div class="box text-left"><p>[03]</p><span>i don't care</span></div>
+            <div class="box text-left"><p>[04]</p><span>i don't know</span></div>
         </div>
-
-
+        <span style="text-transform: none; align-content:flex-start; display:flex;color:#666666">
+            // Community
+        </span>
+        <div style=" display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;">
+            <a href="https://www.facebook.com/phongdev01/" class="box"><svg width="35px" height="35px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path fill-rule="evenodd" clip-rule="evenodd" d="M20 1C21.6569 1 23 2.34315 23 4V20C23 21.6569 21.6569 23 20 23H4C2.34315 23 1 21.6569 1 20V4C1 2.34315 2.34315 1 4 1H20ZM20 3C20.5523 3 21 3.44772 21 4V20C21 20.5523 20.5523 21 20 21H15V13.9999H17.0762C17.5066 13.9999 17.8887 13.7245 18.0249 13.3161L18.4679 11.9871C18.6298 11.5014 18.2683 10.9999 17.7564 10.9999H15V8.99992C15 8.49992 15.5 7.99992 16 7.99992H18C18.5523 7.99992 19 7.5522 19 6.99992V6.31393C19 5.99091 18.7937 5.7013 18.4813 5.61887C17.1705 5.27295 16 5.27295 16 5.27295C13.5 5.27295 12 6.99992 12 8.49992V10.9999H10C9.44772 10.9999 9 11.4476 9 11.9999V12.9999C9 13.5522 9.44771 13.9999 10 13.9999H12V21H4C3.44772 21 3 20.5523 3 20V4C3 3.44772 3.44772 3 4 3H20Z" fill="#ffffff"></path> </g></svg><span>Facebook</span></a>
+            <a href="https://github.com/nthphong127" class="box"><svg width="35px" height="35px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M4.0744 2.9938C4.13263 1.96371 4.37869 1.51577 5.08432 1.15606C5.84357 0.768899 7.04106 0.949072 8.45014 1.66261C9.05706 1.97009 9.11886 1.97635 10.1825 1.83998C11.5963 1.65865 13.4164 1.65929 14.7213 1.84164C15.7081 1.97954 15.7729 1.97265 16.3813 1.66453C18.3814 0.651679 19.9605 0.71795 20.5323 1.8387C20.8177 2.39812 20.8707 3.84971 20.6494 5.04695C20.5267 5.71069 20.5397 5.79356 20.8353 6.22912C22.915 9.29385 21.4165 14.2616 17.8528 16.1155C17.5801 16.2574 17.3503 16.3452 17.163 16.4167C16.5879 16.6363 16.4133 16.703 16.6247 17.7138C16.7265 18.2 16.8491 19.4088 16.8973 20.4002C16.9844 22.1922 16.9831 22.2047 16.6688 22.5703C16.241 23.0676 15.6244 23.076 15.2066 22.5902C14.9341 22.2734 14.9075 22.1238 14.9075 20.9015C14.9075 19.0952 14.7095 17.8946 14.2417 16.8658C13.6854 15.6415 14.0978 15.185 15.37 14.9114C17.1383 14.531 18.5194 13.4397 19.2892 11.8146C20.0211 10.2698 20.1314 8.13501 18.8082 6.83668C18.4319 6.3895 18.4057 5.98446 18.6744 4.76309C18.7748 4.3066 18.859 3.71768 18.8615 3.45425C18.8653 3.03823 18.8274 2.97541 18.5719 2.97541C18.4102 2.97541 17.7924 3.21062 17.1992 3.49805L16.2524 3.95695C16.1663 3.99866 16.07 4.0147 15.975 4.0038C13.5675 3.72746 11.2799 3.72319 8.86062 4.00488C8.76526 4.01598 8.66853 3.99994 8.58215 3.95802L7.63585 3.49882C7.04259 3.21087 6.42482 2.97541 6.26317 2.97541C5.88941 2.97541 5.88379 3.25135 6.22447 4.89078C6.43258 5.89203 6.57262 6.11513 5.97101 6.91572C5.06925 8.11576 4.844 9.60592 5.32757 11.1716C5.93704 13.1446 7.4295 14.4775 9.52773 14.9222C10.7926 15.1903 11.1232 15.5401 10.6402 16.9905C10.26 18.1319 10.0196 18.4261 9.46707 18.4261C8.72365 18.4261 8.25796 17.7821 8.51424 17.1082C8.62712 16.8112 8.59354 16.7795 7.89711 16.5255C5.77117 15.7504 4.14514 14.0131 3.40172 11.7223C2.82711 9.95184 3.07994 7.64739 4.00175 6.25453C4.31561 5.78028 4.32047 5.74006 4.174 4.83217C4.09113 4.31822 4.04631 3.49103 4.0744 2.9938Z" fill="#ffffff"></path> <path d="M3.33203 15.9454C3.02568 15.4859 2.40481 15.3617 1.94528 15.6681C1.48576 15.9744 1.36158 16.5953 1.66793 17.0548C1.8941 17.3941 2.16467 17.6728 2.39444 17.9025C2.4368 17.9449 2.47796 17.9858 2.51815 18.0257C2.71062 18.2169 2.88056 18.3857 3.05124 18.5861C3.42875 19.0292 3.80536 19.626 4.0194 20.6962C4.11474 21.1729 4.45739 21.4297 4.64725 21.5419C4.85315 21.6635 5.07812 21.7352 5.26325 21.7819C5.64196 21.8774 6.10169 21.927 6.53799 21.9559C7.01695 21.9877 7.53592 21.998 7.99999 22.0008C8.00033 22.5527 8.44791 23.0001 8.99998 23.0001C9.55227 23.0001 9.99998 22.5524 9.99998 22.0001V21.0001C9.99998 20.4478 9.55227 20.0001 8.99998 20.0001C8.90571 20.0001 8.80372 20.0004 8.69569 20.0008C8.10883 20.0026 7.34388 20.0049 6.67018 19.9603C6.34531 19.9388 6.07825 19.9083 5.88241 19.871C5.58083 18.6871 5.09362 17.8994 4.57373 17.2891C4.34391 17.0194 4.10593 16.7834 3.91236 16.5914C3.87612 16.5555 3.84144 16.5211 3.80865 16.4883C3.5853 16.265 3.4392 16.1062 3.33203 15.9454Z" fill="#ffffff"></path> </g></svg><span>Github</span></a>
+        </div>
+        <!-- TARGET -->
+        <div class="box-target">
+            <p>TARGET</p>
+            <p style="color:#00ff88;font-size:70px;">1.000.000</p>
+            <p>one million clicks</p>
+        </div>
         <!-- TOTAL -->
         <div class="total-coin">
             <div class="label">CURRENT_COUNT</div>
             <div class="value" id="totalGold">0</div>
         </div>
-        <div class="progress card">
-            <div class="progress__head">
-                <span>GOAL</span>
-                <b id="goalText">0 / 1,000,000</b>
+        <div class="box">
+        <!-- progress -->
+        <div class="progress-wrap">
+            <div class="progress-head">
+                <span>PROGRESS</span>
+                <b id="progressText">0 / 1,000,000 (0%)</b>
             </div>
-
-            <div class="progress__track">
-                <div class="progress__fill" id="goalFill" style="width:0%"></div>
-                <div class="progress__glow" id="goalGlow" style="width:0%"></div>
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
             </div>
-
-            <div class="progress__foot">
-                <span id="goalPercent">0%</span>
-                <span>REMAIN: <b id="goalRemain">1,000,000</b></span>
-            </div>
+        </div>
         </div>
 
         <!-- STATS -->
         <div class="stats">
-            <div class="box">
-                <p>[*]</p><span>YOUR_CLICKS:</span><b id="myGold">0</b>
+            <div class="box" style=" border-left: 2px solid #00ff88;">
+                <p>[*]</p><span>YOUR_CLICKS:</span><b id="myGold" style="color:white; font-size:20px;">0</b>
             </div>
-            <div class="box">
+            <div class="box" style=" border-left: 2px solid #00ff88;">
                 <p>[*]</p><span>YOUR_IP:</span><b id="me">-</b>
             </div>
         </div>
 
         <!-- ACTION -->
         <div class="actions">
-            <button id="btn">CLICK +1</button>
+            <button id="btn">+ CLICK </button>
         </div>
 
         <!-- LEADERBOARD -->
         <h3>LEADERBOARD</h3>
-        <table>
+        <table class="main-table">
             <thead>
                 <tr><th>#</th><th>User</th><th>CLICK</th></tr>
             </thead>
@@ -480,9 +582,9 @@
 
     <!-- FX -->
     <div id="fxLayer" class="fx-layer"></div>
-    <div id="toast"></div>
-</div>
 
+</div>
+<div id="toast"></div>
 
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
@@ -499,8 +601,21 @@
       const achListEl = document.getElementById("achList");
       const toastEl = document.getElementById("toast");
       const fxLayer = document.getElementById("fxLayer");
+      const progressFill = document.getElementById("progressFill");
+      const progressText = document.getElementById("progressText");
 
       let myIp = "unknown";
+      const GOAL = 1_000;
+
+        function updateProgress(totalGold) {
+          if (!progressFill || !progressText) return;
+
+          const value = Number(totalGold || 0);
+          const pct = Math.min(100, Math.max(0, (value / GOAL) * 100));
+
+          progressFill.style.width = pct.toFixed(2) + "%";
+          progressText.textContent = `${formatNumber(value)} / ${formatNumber(GOAL)} (${Math.floor(pct)}%)`;
+        }
 
       function renderTop(top) {
         topBody.innerHTML = "";
@@ -530,6 +645,12 @@
           <div class="ach-desc">
             ${a.unlocked ? "Đã mở khóa" : `Cần ${formatNumber(a.need)} click`}
           </div>
+              <div class="ach-desc">
+      ${a.unlocked
+        ? a.description
+        : `Cần ${formatNumber(a.need)} click`}
+    </div>
+
         `;
 
         achListEl.appendChild(div);
@@ -625,6 +746,7 @@
         const init = await fetch("/api/state");
         const initJson = await init.json();
         totalEl.textContent = formatNumber(initJson.totalGold);
+        updateProgress(initJson.totalGold);
         renderTop(initJson.top);
         updateMyGoldFromTop(initJson.top);
       } catch (e) {
@@ -643,6 +765,7 @@
 
       connection.on("goldUpdated", (s) => {
         totalEl.textContent = formatNumber(s.totalGold);
+        updateProgress(s.totalGold);
         renderTop(s.top);
         updateMyGoldFromTop(s.top);
       });

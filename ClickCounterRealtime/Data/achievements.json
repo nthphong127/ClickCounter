@@ -1,0 +1,32 @@
+﻿[
+  {
+    "id": "first",
+    "title": "🥉 First click",
+    "need": 1,
+    "description": "Thực hiện cú click đầu tiên"
+  },
+  {
+    "id": "ten",
+    "title": "🥈 10 click - Khởi động",
+    "need": 10,
+    "description": "Bắt đầu nghiện click"
+  },
+  {
+    "id": "hundred",
+    "title": "🏆 100 click - Trùm click",
+    "need": 100,
+    "description": "Click không biết mệt"
+  },
+  {
+    "id": "thousand",
+    "title": "👑 1.000 click - Vua vàng",
+    "need": 1000,
+    "description": "Bước vào hàng ngũ cao thủ"
+  },
+  {
+    "id": "million",
+    "title": "👑 1.000.000 click - THẦN CLICK",
+    "need": 1000000,
+    "description": "Huyền thoại sống của server"
+  }
+]

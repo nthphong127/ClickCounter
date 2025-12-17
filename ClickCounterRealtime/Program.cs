@@ -74,10 +74,18 @@ app.MapGet("/api/achievements/me", (HttpContext http, GoldState state) =>
 {
     var ip = GetClientIp(http);
     var list = state.GetAchievements(ip)
-        .Select(a => new { a.id, a.title, a.need, a.unlocked });
+        .Select(x => new
+        {
+            id = x.ach.Id,
+            title = x.ach.Title,
+            need = x.ach.Need,
+            description = x.ach.Description,
+            unlocked = x.unlocked
+        });
 
     return Results.Ok(new { ip, list });
 });
+
 
 // Click +1 gold (server tự lấy IP), broadcast realtime + achievements
 app.MapPost("/api/click", async (
@@ -101,25 +109,38 @@ app.MapPost("/api/click", async (
         last = new { ip, ipGold }
     };
 
-    // broadcast update số liệu
+    // ✅ broadcast update số liệu (UI count + top10)
     await hub.Clients.All.SendAsync("goldUpdated", snapshot);
 
-    // broadcast achievements nếu có
+    // ✅ chỉ broadcast achievement khi thật sự có cái mới
     if (unlocked.Count > 0)
     {
         await hub.Clients.All.SendAsync("achievementUnlocked", new
         {
             ip,
             ipGold,
-            unlocked = unlocked.Select(a => new { id = a.id, title = a.title, need = a.need })
+            unlocked = unlocked.Select(a => new
+            {
+                id = a.Id,
+                title = a.Title,
+                need = a.Need,
+                description = a.Description
+            })
         });
     }
 
     return Results.Ok(new
     {
         snapshot,
-        unlocked = unlocked.Select(a => new { id = a.id, title = a.title, need = a.need })
+        unlocked = unlocked.Select(a => new
+        {
+            id = a.Id,
+            title = a.Title,
+            need = a.Need,
+            description = a.Description
+        })
     });
 });
+
 
 app.Run();
