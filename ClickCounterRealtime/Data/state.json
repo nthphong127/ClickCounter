@@ -1,0 +1,24 @@
+{
+  "TotalGold": 12463,
+  "Users": {
+    "127.0.0.1": {
+      "Gold": 120,
+      "Achievements": [
+        "first",
+        "ten"
+      ]
+    },
+    "::1": {
+      "Gold": 118,
+      "Achievements": [
+        "twenty",
+        "fifty",
+        "three",
+        "five",
+        "first",
+        "ten",
+        "hundred"
+      ]
+    }
+  }
+}

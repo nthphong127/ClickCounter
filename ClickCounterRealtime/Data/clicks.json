@@ -1,9 +1,0 @@
-{
-  "users": {
-    "127.0.0.1": {
-      "total": 12,
-      "unlocked": [ "first", "ten" ],
-      "updatedAt": "2025-12-17T09:30:00Z"
-    }
-  }
-}
